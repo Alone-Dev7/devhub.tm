@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<html lang="en">
+
+</html>
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title> DEV HUB</title>
+   <link rel="stylesheet" href="general.css">
+   <link rel="stylesheet" href="header.css">
+   <link rel="stylesheet" href="header2.css">
+   <link rel="stylesheet" href="text-anim.css">
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet">
+
+</head>
+
+<body>
+   <header class="header">
+      <div class="logo">
+         <button class="dev">Dev</button>
+         <button class="hub">hub</button>
+      </div>
+
+      <div class="search-section">
+         <input class="search-bar" type="text" placeholder="Search">
+         <button class="search-button"><img src="icons/search.svg" class="search-icon"></button>
+      </div>
+
+      <div class="user">
+         <div class="icons-container">
+            <img src="icons/circle.png" class="report-icon">
+         </div>
+         <div class="profile-container">
+            <img class="pp" src="pps/pp.jpg">
+         </div>
+      </div>
+   </header> <!--header -->
+
+   <nav class="header2-container">
+      <div class="buttons-container">
+
+         <div class="home">
+            <button id="homeButton" class="home"> Home </button>
+            <div class="home-page">
+               <div class="container">
+                  <div class="animation-container" id="container">
+                     <p class="reveal-text" id="text">Welcome to the first open source project in Turkmenistan</p>
+                  </div>
+               </div>
+
+               <script>
+                  document.addEventListener("DOMContentLoaded", () => {
+                     const button = document.getElementById("homeButton");
+                     const container = document.getElementById("container");
+                     const text = document.getElementById("text");
+
+                     const duration = 2000;
+                     let animationFrameId = null;
+                     let isAnimating = false;
+
+                     function spawnParticle(xOrigin, yOrigin) {
+                        const particle = document.createElement('div');
+                        particle.classList.add('particle');
+
+                        const size = Math.random() * 4 + 2;
+                        particle.style.width = `${size}px`;
+                        particle.style.height = `${size}px`;
+
+                        container.appendChild(particle);
+
+                        const startX = xOrigin + (Math.random() - 0.5) * 10;
+                        const startY = yOrigin + (Math.random() - 0.5) * text.offsetHeight;
+
+                        particle.style.left = `${startX}px`;
+                        particle.style.top = `${startY}px`;
+
+                        const angle = Math.random() * Math.PI * 2;
+                        const velocity = 30 + Math.random() * 50;
+                        const tx = Math.cos(angle) * velocity;
+                        const ty = Math.sin(angle) * velocity;
+
+                        const particleAnimation = particle.animate([
+                           { transform: `translate(0, 0) scale(1)`, opacity: 1 },
+                           { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                        ], {
+                           duration: 600 + Math.random() * 400,
+                           easing: 'ease-out'
+                        });
+
+                        particleAnimation.onfinish = () => {
+                           particle.remove();
+                        };
+                     }
+
+                     // Trigger animation when button is focused
+                     button.addEventListener("focus", () => {
+                        if (isAnimating) return;
+                        isAnimating = true;
+
+                        text.classList.add("start-animation");
+                        const startTime = performance.now();
+
+                        function animateParticles(currentTime) {
+                           if (!isAnimating) return;
+
+                           const elapsed = currentTime - startTime;
+
+                           if (elapsed < duration) {
+                              const progress = elapsed / duration;
+                              const currentX = progress * text.offsetWidth;
+
+                              for (let i = 0; i < 4; i++) {
+                                 spawnParticle(currentX, text.offsetHeight / 2);
+                              }
+
+                              animationFrameId = requestAnimationFrame(animateParticles);
+                           } else {
+                              isAnimating = false;
+                           }
+                        }
+
+                        animationFrameId = requestAnimationFrame(animateParticles);
+                     });
+
+                     button.addEventListener("blur", () => {
+                        isAnimating = false;
+                        cancelAnimationFrame(animationFrameId);
+                        text.classList.remove("start-animation");
+
+                        const activeParticles = container.querySelectorAll('.particle');
+                        activeParticles.forEach(p => p.remove());
+                     });
+
+                     // --- NEW CODE: Automatically focus the button on page load ---
+                     button.focus();
+                  });
+               </script>
+            </div>
+         </div> <!--  Home button div end    -->
+
+      </div>
+      <div class="buttons-container">
+         <button class="features"> Features</button>
+      </div>
+      <div class="buttons-container">
+         <button class="websites-section"> Powerful Websites</button>
+      </div>
+      <div class="buttons-container">
+         <button class="services"> Services </button>
+      </div>
+      <div class="buttons-container">
+         <button class="forum"> Forum & FAQ</button>
+      </div>
+   </nav>
+
+   <main>
+      <section>
+
+
+      </section>
+   </main>
+
+</body>
+
+</html>

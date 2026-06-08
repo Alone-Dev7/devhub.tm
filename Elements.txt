@@ -1,0 +1,159 @@
+         Emmets
+      div*6 - creates 6 divs
+      div.class-name*6 - create 6 divs with a classname
+      div{item $}*6 - creates box-1, box-2... box-6
+
+
+<button> - button
+<p> - paragraph
+<a> - anchor (Link to another website)
+<a href = "the link here"> - where the link goes
+<a href = "the link" target = "_blank" - where the link open
+<style> - changes style of buttons and so on 
+<style>
+   button {- css selector, elements which we're targeting
+      background-color: - Css property, tells what we're changing. red; - css value 
+   }
+<style>
+CSS - Cascading Style Sheets
+"." before a target in style refers a class name! (not all group)
+
+<button class = ""> - names a button(element) with a class
+
+margin - space around an element
+
+trasition: (css property here) 1s; - gives a trasition to a property; fe. trasition: color 1s, background-color 1s;
+Note: always put it in the main css style! (not hower or active styles)
+
+box-shadow: 0 0 0 black; - gives shadow to a property.
+
+box-shadow: 10px (horizontal) 31px (vertical) 67px (blur) black (color);
+
+opacity (0 to 1); - opacity of a property
+
+rgba (0, 0, 0, 0.5) - red, green, blue, opacity;
+
+CSS Box Model - how much space an element takes up;
+              - how far it is away from other elements
+
+align: (f.e.top); -aligns the elements to position
+
+font-size: larger/19px; - changes font size
+
+font-style: italic; -changes font style to italic or etc.
+
+font-weight: bold; -changes font witdh to bold or etc.
+
+font-family: Arial; - changes font.
+
+CSS entities (f.e. &#183) - adds special carachters to texts
+
+text-align: center; - aligns text to the center
+
+text-decoration: underline; - underline the text.
+
+<strong> text here </strong> - makes the text bold in a element(paragraph)
+
+<u> text </u> - underlines the text
+
+<span class = "-"> - let's modify the spesific part of the text.
+
+<!DOCTYPE html> - tells browser to use new html version which has more features.
+
+<html> - does nothing but it must be in every html file and it represents a WEB PAGE.
+
+<html>  - usual html structure:
+   <head></head>
+                     - element(s) in element called NESTLING.
+   <body></body> - contains all the elements visible
+</html>
+
+<link>, <!DOCTYPE html> are void elements - don't need a closing tag
+
+<link rel="stylesheet" href="filename.css"> - links to a file, "rel="" "=relation; if the file is in a folder we use file paths. f.i. href="folder/file.css"
+
+<img src=".webp file here"> - adds image to webpage, it's void element3
+
+.element{   
+   object-fit: contain - shrinks the objects until it fits in the border
+               cover - makes the object cover the area}
+   object-position: bottom/top/right/left - changes object position in the area 
+
+<input type="text" placeholder="text like seach"> - makes text box with word inside
+
+<input type="checkbox"> - creates checkbox
+
+.a-class{
+   display-type: block/ inline-block/ inline - changes the display type of element.
+}
+
+block element- takes whole line
+
+inline block element - takes the room it needs
+
+inline - lies in the spesific element
+
+<div> - division - just a box = containers
+
+border-bottom: [width] [style] [color]; -changes a part of border
+
+font-family: Roboto(1), Arial(2) ; - 1 is main (google) font, if 1st font fails to load, 2nd (backup) font loads.
+
+<div style="background-color: black"> - style is unique here, ps. we can use it inside of the elements
+
+.element{
+   display: grid; - sets it as a grid,
+   grid-template-columns: 100px 100px; - the number of the values = the number of columns
+                                         the value = the witdh of column
+}
+
+grid-template-columns: 100px 1fr; fr - free space, special value for grid; takes remaining amount of space 
+                                 fr value = ratio of the remaining space, f.e. f1 f2; - f1 takes 3/1 r.space whereas f2 takes 3/2
+
+column-gap: 31px; - gap between the columns in a grid
+row-gap: 31px; - gap between the gaps     
+
+.an-element{
+display: flex; - flexbox = flexible Box
+flex-direction: row; - flexboxes behave like inline-blocks.
+flex: 1; = fr in grid.
+}
+
+justify-content: start; - aligns to left;
+                 end; - aligns to right;
+                 center; -aligns to middle/center.
+
+justify-content: space-between; spreads the elements evenly across horizontal line
+align-items: start/center/end; aligns items inside a flex vertically.
+
+.input-element::placeholder{ - to adjust the placeholder.
+}
+
+box-shadow: inset 1px 1px 7px black; - creates shadow inside an element.
+
+flex-shrink: 0; - prevents flex items from shrinking
+width: 0; - remove default width to shrink
+
+.position-div{
+   position: static; - regular form
+            fixed; - sticks elements to where it is.
+   top: 0px;    \
+   left:0px;     \
+   right: 31px;  / margins of position element
+   bottom: 67px;/       PS. if you set the opposite values(f.i. left: 10px; right:10px;), the position element stretches
+}
+position: fixed; - element placed in the BROWSER WINDOW
+position: absolute; - placed on the page
+position:relative; - then you can put position absolute element in a normal-like div.s instead of position:fixed; f.i.
+<div style="position: relative;">
+   BACKGROUND or a flex THUMBNAIL </div>
+   <div style="postion: absolute;">
+   AN ICON </div>
+
+z-index: 0;(default) - position of an element, high z index = place an element on the top of other element 
+
+.an-element button{} - selects all buttons in an element
+
+pointer-events: none; - makes an element completely ignore all mouse, touch, and stylus interactions
+
+white-space: nowrap; - makes text not wrap around

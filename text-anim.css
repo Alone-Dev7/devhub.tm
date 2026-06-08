@@ -1,0 +1,41 @@
+.animation-container {
+  position: relative;
+  display: inline-block;
+  height: 5rem; /* Keeps layout stable during reset */
+}
+
+.reveal-text {
+  font-size: 31px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  font-family: Lora;
+}
+
+/* This class is now added by JavaScript only on focus */
+.reveal-text.start-animation {
+  animation: revealRight 2s linear forwards;
+}
+
+@keyframes revealRight {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.particle {
+  position: absolute;
+  background-color: #7dd3fc;
+  border-radius: 50%;
+  pointer-events: none;
+}

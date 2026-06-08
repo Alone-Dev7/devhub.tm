@@ -1,0 +1,66 @@
+.header2-container {
+  display: flex;
+  flex-direction: row;
+  height: 45px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: rgb(21, 21, 21);
+  justify-content: space-between;
+  padding-left: 15px;
+  padding-right: 15px;
+  align-items: center;
+  z-index: 0;
+}
+
+.buttons-container {
+  height: 45px;
+  display: flex;
+  background-color: aliceblue;
+}
+
+.home-page {
+  border-top: 1px solid grey;
+  background-color: rgb(7, 0, 25);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -300px;
+  top: 0;
+  margin-top: 46px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.forum,
+.services,
+.websites-section,
+.features,
+.home {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.forum:focus,
+.services:focus,
+.websites-section:focus,
+.features:focus,
+.home:focus {
+  box-shadow: 1px -6px 15px #ff9000;
+}
+
+.home:focus ~ .home-page {
+  display: flex;
+}
+
+.greeting {
+  color: white;
+  align-items: start;
+  justify-content: start;
+
+  font-family: Lora, "Times New Roman", Times, serif;
+  font-size: 22px;
+}
